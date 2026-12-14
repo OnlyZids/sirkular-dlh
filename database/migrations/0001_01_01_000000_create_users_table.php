@@ -17,6 +17,12 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+
+            $table->string('phone')->nullable();
+            $table->text('address')->nullable();
+            $table->enum('role', ['admin_dlh', 'admin_bank_sampah', 'warga', 'pengrajin'])->default('warga');
+            $table->decimal('wallet_balance', 15, 2)->default(0); // Saldo uang hasil sampah    
+            
             $table->rememberToken();
             $table->timestamps();
         });
